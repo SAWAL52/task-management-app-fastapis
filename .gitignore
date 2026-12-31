@@ -29,3 +29,9 @@ htmlcov/
 # Database files
 *.db
 *.sqlite3
+
+# Postman
+postman/
+Postman/
+*.postman_collection.json
+*.postman_environment.json
