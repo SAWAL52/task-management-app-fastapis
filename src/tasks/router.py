@@ -12,3 +12,7 @@ def create_task(body:TaskSchema,db=Depends(get_db)):
 @task_routes.get("/all_tasks")
 def get_all_tasks(db: Session = Depends(get_db)):
     return controller.get_tasks(db)
+
+@task_routes.get("/{task_id}")
+def get_one_task(task_id:int, db: Session = Depends(get_db)):
+    return controller.get_one_task(task_id,db)
