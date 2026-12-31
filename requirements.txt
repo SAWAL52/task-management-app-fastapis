@@ -7,3 +7,4 @@ python-dotenv
 psycopg[binary]
 pyjwt
 pwdlib[argon2]
+alembic
