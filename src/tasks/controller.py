@@ -20,8 +20,7 @@ def create_task(body: TaskSchema, db: Session):
 def get_tasks(db:Session):
     tasks=db.query(TaskModel).all()
     return {
-            "status": "All Tasks ",
-            "data": tasks
+            "status": "All Tasks ", "data": tasks
         }
 
 def get_one_task(task_id:int, db:Session):
@@ -30,6 +29,23 @@ def get_one_task(task_id:int, db:Session):
         return HTTPException(404,detail="Task ID is incorrect.")
     
     return {
-            "status": "Task ",
-            "data": one_task
+            "status": "Task ", "data": one_task
         }
+
+def update_task(task_id: int, body: TaskSchema, db: Session):
+    task = db.query(TaskModel).filter(TaskModel.id == task_id).first()
+
+    if not task:
+        return {"status": "Task not found"}
+
+    data = body.model_dump()
+
+    for key, value in data.items():
+        setattr(task, key, value)
+
+    db.commit()
+    db.refresh(task)
+
+    return {
+        "status": "Task updated successfully", "data": task
+    }
