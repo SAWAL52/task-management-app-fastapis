@@ -49,3 +49,16 @@ def update_task(task_id: int, body: TaskSchema, db: Session):
     return {
         "status": "Task updated successfully", "data": task
     }
+
+def delete_task(task_id: int, db: Session):
+    task = db.query(TaskModel).filter(TaskModel.id == task_id).first()
+
+    if not task:
+        return {"status": "Task not found"}
+
+    db.delete(task)
+    db.commit()
+
+    return {
+        "status": "Task deleted successfully"
+    }

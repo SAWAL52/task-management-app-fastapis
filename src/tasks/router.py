@@ -20,3 +20,8 @@ def get_one_task(task_id:int, db: Session = Depends(get_db)):
 @task_routes.put("/update/{task_id}")
 def update_task(task_id: int, body: TaskSchema, db: Session = Depends(get_db)):
     return controller.update_task(task_id, body, db)
+
+
+@task_routes.delete("/delete/{task_id}")
+def delete_task(task_id: int, db: Session = Depends(get_db)):
+    return controller.delete_task(task_id, db)
