@@ -15,4 +15,8 @@ class UserResponseSchema(BaseModel):
 class LoginSchema(BaseModel):
     username:str
     password:str
+
+class AuthResponseSchema(BaseModel):
+    user: UserResponseSchema
+    remaining_time: float
     
