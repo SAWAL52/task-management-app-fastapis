@@ -35,3 +35,7 @@ postman/
 Postman/
 *.postman_collection.json
 *.postman_environment.json
+
+# Alembic migrations
+alembic/versions/*
+!alembic/versions/__init__.py
