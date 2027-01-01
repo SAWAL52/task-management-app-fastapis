@@ -1,1 +1,93 @@
-Generic single-database configuration.
+# FastAPI Series
+
+A beginner-friendly project built while learning FastAPI and REST API development with Python.
+
+This project covers the fundamentals of FastAPI, including routing, HTTP methods, path parameters, query parameters, request body validation, and basic CRUD operations using mock product data.
+
+## Technologies Used
+
+- Python
+- FastAPI
+- Pydantic
+- Uvicorn
+
+## Project Structure
+
+```text
+fast-api-series/
+│
+├── main.py
+├── dtos.py
+├── mockData.py
+├── requirements.txt
+├── .gitignore
+└── README.md
+```
+
+## Getting Started
+
+**1. Clone the repository**
+
+```bash
+git clone https://github.com/SAWAL52/fast-api-series.git
+cd fast-api-series
+```
+
+**2. Create a virtual environment**
+
+```bash
+python -m venv venv
+```
+
+**3. Activate the virtual environment**
+
+macOS / Linux:
+
+```bash
+source venv/bin/activate
+```
+
+Windows:
+
+```bash
+venv\Scripts\activate
+```
+
+**4. Install dependencies**
+
+```bash
+pip install -r requirements.txt
+```
+
+**5. Run the application**
+
+```bash
+uvicorn main:app --reload
+```
+
+The application will run at:
+
+```text
+http://127.0.0.1:8000
+```
+
+## API Documentation
+
+FastAPI automatically generates interactive API documentation.
+
+- Swagger UI: http://127.0.0.1:8000/docs
+- ReDoc: http://127.0.0.1:8000/redoc
+
+## Concepts Covered
+
+- Creating API endpoints
+- HTTP methods (GET, POST, PUT, DELETE)
+- Path parameters
+- Query parameters
+- Request body handling
+- Pydantic models and data validation
+- Basic CRUD operations
+
+## Note
+
+This project uses mock data stored in Python rather than a database. It is intended for learning and practicing the fundamentals of FastAPI.
