@@ -33,4 +33,4 @@ async def send_email(emails: List[EmailStr]):
     fm = FastMail(conf)
     await fm.send_message(message)
 
-    return {"message": "Registration successful email sent"}
+    print({"message": "Registration successful email sent"})
